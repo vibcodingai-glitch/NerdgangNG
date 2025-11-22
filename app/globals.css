@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-nerd-bg text-nerd-text antialiased;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    .glass {
+        @apply bg-nerd-surface/80 backdrop-blur-md border border-nerd-muted/20;
+    }
+
+    .glass-hover {
+        @apply transition-all duration-300 hover:bg-nerd-surface/90 hover:border-nerd-gold/30;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgb(123, 133, 139, 0.3);
+        border-radius: 3px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgb(187, 146, 68, 0.5);
+    }
+}
