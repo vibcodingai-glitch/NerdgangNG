@@ -237,6 +237,7 @@ function BrowseEpisodesContent() {
                                                     {/* Play/Pause Button */}
                                                     <button
                                                         onClick={togglePlay}
+                                                        aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
                                                         className="w-16 h-16 bg-nerd-gold hover:bg-nerd-gold/90 rounded-full flex items-center justify-center transition-all shadow-lg shadow-nerd-gold/20 hover:scale-105"
                                                     >
                                                         {isPlaying ? (
@@ -250,6 +251,7 @@ function BrowseEpisodesContent() {
                                                     <div className="flex items-center gap-4">
                                                         <button
                                                             onClick={() => handleSkip(-15)}
+                                                            aria-label="Rewind 15 seconds"
                                                             className="flex flex-col items-center justify-center w-10 h-10 rounded-full hover:bg-nerd-surface/50 transition-colors group"
                                                             title="Rewind 15s"
                                                         >
@@ -260,6 +262,7 @@ function BrowseEpisodesContent() {
                                                         </button>
                                                         <button
                                                             onClick={() => handleSkip(30)}
+                                                            aria-label="Forward 30 seconds"
                                                             className="flex flex-col items-center justify-center w-10 h-10 rounded-full hover:bg-nerd-surface/50 transition-colors group"
                                                             title="Forward 30s"
                                                         >
@@ -273,6 +276,7 @@ function BrowseEpisodesContent() {
                                                     {/* Speed Toggle */}
                                                     <button
                                                         onClick={toggleSpeed}
+                                                        aria-label={`Change playback speed. Current speed ${playbackRate}x`}
                                                         className="text-nerd-text hover:text-nerd-gold font-bold text-sm px-2 py-1 rounded hover:bg-nerd-surface/50 transition-all"
                                                     >
                                                         {playbackRate}x
@@ -299,6 +303,7 @@ function BrowseEpisodesContent() {
                                                     max={duration || 0}
                                                     value={currentTime}
                                                     onChange={handleSeek}
+                                                    aria-label="Seek slider"
                                                     className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
                                                 />
                                             </div>

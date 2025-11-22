@@ -7,6 +7,10 @@ export async function POST(request: NextRequest) {
     try {
         const { email } = await request.json();
 
+        if (!email) {
+            return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+        }
+
         const { data, error } = await resend.emails.send({
             from: process.env.RESEND_FROM_EMAIL!,
             to: process.env.RESEND_TO_EMAIL!,

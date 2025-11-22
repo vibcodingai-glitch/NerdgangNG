@@ -16,6 +16,16 @@ export async function GET(request: Request) {
             return NextResponse.json({ error: 'Missing audio URL' }, { status: 400 });
         }
 
+        // Security: Validate URL protocol to prevent command injection
+        try {
+            const parsedUrl = new URL(audioUrl);
+            if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+                throw new Error('Invalid protocol');
+            }
+        } catch (e) {
+            return NextResponse.json({ error: 'Invalid URL provided' }, { status: 400 });
+        }
+
         // 1. Fetch headers first to get Content-Length and Content-Type
         let totalLength = 0;
         let contentType = 'audio/mp4';

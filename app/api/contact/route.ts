@@ -7,6 +7,10 @@ export async function POST(request: NextRequest) {
     try {
         const { name, email, message } = await request.json();
 
+        if (!name || !email || !message) {
+            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        }
+
         const { data, error } = await resend.emails.send({
             from: process.env.RESEND_FROM_EMAIL!,
             to: process.env.RESEND_TO_EMAIL!,
