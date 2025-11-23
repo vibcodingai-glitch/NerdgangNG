@@ -24,7 +24,7 @@ export default function Footer() {
                             <span className="text-nerd-text font-semibold text-lg">Nerdgang NG</span>
                         </Link>
                         <p className="text-nerd-muted text-sm leading-relaxed">
-                            A podcast exploring African pop culture, politics, and the stories that shape our world.
+                            A podcast exploring the narratives in books, culture, and art through the eyes of creatives. Welcome to Nerdgang NG!.
                         </p>
                     </div>
 
